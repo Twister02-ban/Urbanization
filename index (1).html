@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UrbanWatch Mumbai: Case Study Walkthrough</title>
+<meta name="claude:search" content="Interactive black-and-white walkthrough case study on Mumbai urbanization from 2019 to 2023 using Sentinel-2 satellite images. Full-screen steps for problem statement, solution, outcome with a live phone app called UrbanWatch, and output, with autoplay and pause, like a Formula 1 style site.">
+<style>
+:root{--bg:#000;--fg:#fff;--mu:#9a9a9a;--ln:#333;--hh:58px;--fh:64px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body[data-th="l"]{--bg:#fff;--fg:#000;--mu:#666;--ln:#ddd}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Arial,sans-serif;transition:background .5s,color .5s;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.hd{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--hh);display:flex;align-items:center;gap:16px;padding:0 20px;z-index:20;border-bottom:1px solid var(--ln);background:var(--bg);transition:background .5s,border-color .5s}
+.logo{font-weight:900;font-style:italic;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.tabs{display:flex;gap:4px;margin-left:auto;overflow:hidden}
+.tab{padding:8px 14px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);position:relative;white-space:nowrap;transition:color .2s}
+.tab:hover,.tab.on{color:var(--fg)}
+.tab::after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:3px;background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.tab.on::after{transform:scaleX(1)}
+.tab b{margin-right:6px;opacity:.5;font-weight:700}
+.pg{position:fixed;top:calc(var(--hh) + env(safe-area-inset-top,0px));left:0;right:0;height:4px;display:flex;gap:3px;z-index:20}
+.pg i{flex:1;background:var(--ln);position:relative;overflow:hidden}
+.pg i b{position:absolute;inset:0;background:var(--fg);transform-origin:left;transform:scaleX(0)}
+.stage{position:fixed;inset:calc(var(--hh) + 4px + env(safe-area-inset-top,0px)) 0 calc(var(--fh) + env(safe-area-inset-bottom,0px)) 0}
+.slide{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding:32px 28px;opacity:0;transform:translateY(7%);pointer-events:none;transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1)}
+.slide::-webkit-scrollbar{display:none;width:0;height:0}
+.slide.past{transform:translateY(-7%)}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+.in{max-width:1080px;margin:0 auto;min-height:100%;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kick{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.hh{font-size:clamp(34px,6vw,72px);line-height:.98;margin:10px 0 18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.03em}
+p{margin:0 0 14px;line-height:1.55;font-size:16px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.on .rv{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 90ms + 200ms)}
+.q{border-left:4px solid var(--fg);padding:6px 0 6px 16px;font-weight:700;font-size:18px;line-height:1.4;margin:16px 0}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font-size:clamp(44px,8vw,96px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.big span{color:var(--mu);font-size:14px;font-weight:700}
+.cards{display:grid;gap:12px}
+.cd{border:1px solid var(--ln);padding:18px 20px;transition:background .25s,color .25s,transform .25s;cursor:default}
+.cd:hover{background:var(--fg);color:var(--bg);transform:translateX(8px)}
+.cd b{display:block;font-size:18px;text-transform:uppercase;font-style:italic;font-weight:900}
+.cd span{font-size:14px;opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 14px}
+.st{border:1px solid var(--ln);padding:10px 6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;transition:all .25s;text-align:center}
+.st:hover{border-color:var(--fg)}
+.st.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel{border:1px solid var(--fg);padding:20px;min-height:170px;position:relative}
+.panel em{position:absolute;right:14px;top:4px;font-size:64px;font-weight:900;font-style:italic;opacity:.12}
+.panel h3{margin:0 0 8px;font-size:20px;text-transform:uppercase;font-style:italic;font-weight:900}
+.panel p{margin:0 0 8px;font-size:15px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{border:1px solid var(--ln);padding:16px;transition:background .25s,color .25s}
+.tl:hover{background:var(--fg);color:var(--bg)}
+.tl small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+.tl b{display:block;font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase}
+.m{margin:16px 0 4px;font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.tr{height:10px;background:var(--ln);margin:6px 0}
+.fl{height:100%;width:0;background:var(--fg);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .4s}
+.fl.g{background:var(--mu)}
+.slide.on .fl{width:var(--w)}
+.chs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
+.ch{border:1px solid var(--fg);padding:7px 14px;font-size:12px;font-weight:800;text-transform:uppercase;transition:all .2s}
+.ch.on,.ch:hover{background:var(--fg);color:var(--bg)}
+.note{font-size:12px;color:var(--mu);margin:8px 0 0}
+.phwrap{display:flex;justify-content:center;align-items:flex-start}
+.fit{transform-origin:top center;width:390px;flex:none}
+.ft{position:fixed;left:0;right:0;bottom:0;height:calc(var(--fh) + env(safe-area-inset-bottom,0px));padding:0 20px env(safe-area-inset-bottom,0px);display:flex;align-items:center;gap:16px;border-top:1px solid var(--ln);background:var(--bg);z-index:20;transition:background .5s,border-color .5s}
+.ft p{margin:0;font-size:11px;color:var(--mu);line-height:1.4;flex:1}
+.ft p b{color:var(--fg)}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl button{width:38px;height:38px;border:1px solid var(--fg);display:grid;place-items:center;font-size:14px;transition:all .2s}
+.ctl button:hover{background:var(--fg);color:var(--bg)}
+.ctl span{font-size:12px;font-weight:800;min-width:54px;text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.in{grid-template-columns:1fr;gap:20px;align-items:start}.logo{display:none}.tabs{margin:0;width:100%;justify-content:space-between}.tab{padding:8px 4px;font-size:11px}.tab b{display:none}.tab::after{left:4px;right:4px}.ft p{display:none}.ctl{margin-left:auto}.slide{padding:20px 16px}}
+@media (prefers-reduced-motion:reduce){.rv,.slide{transition:none}}
+.uw{--bg:#f2f2f2;--card:#fff;--ink:#000;--mute:#555;--line:#ddd;--brand:#000;--urban:#d64545;--forest:#2e8b57;--barren:#8c8c8c;--water:#2f6fdb}
+.uw *{box-sizing:border-box}
+.uw .phone{width:390px;height:min(780px,calc(100vh - 32px));min-height:560px;max-width:100%;background:var(--bg);border:10px solid #111;border-radius:48px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.uw .notch{width:120px;height:26px;background:#111;border-radius:0 0 18px 18px;margin:0 auto;flex:none}
+.uw header{padding-top:10px}
+.uw .tr{width:100%;height:auto}
+.uw .tr text{font-size:10px;fill:var(--mute)}
+.uw .idx{font-size:12px;color:var(--mute);line-height:1.5;margin:0 0 8px}
+.uw .idx b{color:var(--ink)}
+.uw header{padding:20px 20px 8px}
+.uw header h1{margin:0;font-size:20px;letter-spacing:-.3px}
+.uw header p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.uw main{flex:1;padding:8px 16px 16px;overflow-y:auto}
+.uw section{display:none}
+.uw section.on{display:block}
+.uw .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.uw .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.uw .kpi small{color:var(--mute);font-size:12px}
+.uw .kpi b{display:block;font-size:22px;margin-top:2px}
+.uw .up{color:var(--urban)}
+.uw .down{color:var(--forest)}
+.uw .dn-bad{color:var(--urban)}
+.uw h2{font-size:15px;margin:0 0 8px}
+.uw .map{position:relative;height:260px;border-radius:14px;overflow:hidden;background:#cfe0f7}
+.uw .map svg{position:absolute;inset:0;width:100%;height:100%}
+.uw #after{clip-path:inset(0 0 0 50%)}
+.uw .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
+.uw .tag{position:absolute;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:99px}
+.uw input[type=range]{width:100%;accent-color:var(--brand);margin-top:10px}
+.uw .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.uw .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:99px;font-size:12px;cursor:pointer}
+.uw .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.uw .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
+.uw .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.uw .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.uw .row:last-child{border:0}
+.uw .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:16px;flex:none}
+.uw .row b{font-size:14px}
+.uw .row small{display:block;color:var(--mute);font-size:12px}
+.uw .sev{margin-left:auto;font-size:11px;padding:3px 8px;border-radius:99px;background:var(--line)}
+.uw .btn{width:100%;border:0;background:var(--brand);color:#fff;padding:13px;border-radius:14px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+.uw .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 12px}
+.uw .bar span{display:block;height:100%;background:var(--brand)}
+.uw nav{display:flex;border-top:1px solid var(--line);background:var(--card)}
+.uw nav button{flex:1;border:0;background:none;color:var(--mute);padding:10px 0 12px;font-size:11px;cursor:pointer}
+.uw nav button span{display:block;font-size:18px}
+.uw nav button.on{color:var(--brand);font-weight:600}
+.uw .note{font-size:11px;color:var(--mute);margin:4px 2px}
+
+.uw .phone{height:780px;max-width:100%}.uw{color:var(--ink);max-width:100%}
+.uw main{scrollbar-width:none}.uw main::-webkit-scrollbar{display:none;width:0}
+.uw .phone{position:relative}.uw header{position:relative}
+.uw .tq{position:absolute;right:16px;top:18px;background:#000;color:#fff;border:0;border-radius:99px;padding:6px 12px;font-size:11px;font-weight:700;cursor:pointer;transition:transform .15s}
+.uw .tq:active,.uw .chip:active,.uw .btn:active{transform:scale(.94)}
+.uw .card{transition:transform .2s,box-shadow .2s}.uw .card:hover{box-shadow:0 6px 16px rgba(0,0,0,.08)}.uw .card:active{transform:scale(.985)}
+.uw main section.on>*{animation:rise .45s backwards}.uw main section.on>*:nth-child(2){animation-delay:.07s}.uw main section.on>*:nth-child(3){animation-delay:.14s}.uw main section.on>*:nth-child(4){animation-delay:.21s}
+.uw #home.on .tr polyline{stroke-dasharray:220;stroke-dashoffset:220;animation:draw 1.3s .3s forwards}
+.uw #home.on .bar span{transform-origin:left;animation:gx 1s .35s backwards}
+.uw #alerts.on .row{animation:sl .5s backwards}.uw #alerts.on .row:nth-child(3){animation-delay:.1s}.uw #alerts.on .row:nth-child(4){animation-delay:.2s}.uw #alerts.on .row:nth-child(5){animation-delay:.3s}
+.uw .row{transition:background .3s}.uw .row.hl{background:#f2f2f2}
+.uw .spot{position:relative;z-index:1;border-radius:14px;animation:sp 1.4s infinite}
+.uw .tour{position:absolute;left:10px;right:10px;bottom:66px;background:#000;color:#fff;border-radius:16px;padding:12px 14px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s}
+.uw .tour.on{opacity:1;transform:none;pointer-events:auto}
+.uw .tour b{display:block;font-size:13px}.uw .tour p{margin:4px 0 10px;font-size:12px;line-height:1.4;color:#ddd}
+.uw .tour .r2{display:flex;align-items:center;gap:8px}.uw .tour .dots{flex:1}
+.uw .dots i{display:inline-block;width:6px;height:6px;border-radius:99px;background:#666;margin-right:4px;transition:all .3s}.uw .dots i.on{background:#fff;width:16px}
+.uw .tour button{border:0;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.uw #tnext{background:#fff;color:#000}.uw #tskip{background:none;color:#aaa}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes sl{from{opacity:0;transform:translateX(-14px)}}@keyframes gx{from{transform:scaleX(0)}}@keyframes sp{0%,100%{box-shadow:0 0 0 2px #000,0 0 0 5px rgba(0,0,0,.12)}50%{box-shadow:0 0 0 2px #000,0 0 0 10px rgba(0,0,0,.04)}}
+</style>
+</head>
+<body data-th="d">
+<div class="hd"><div class="logo">UrbanWatch Mumbai</div>
+<nav class="tabs" id="tabs"><button class="tab on" data-i="0"><b>01</b>Problem Statement</button><button class="tab" data-i="1"><b>02</b>Solution</button><button class="tab" data-i="2"><b>03</b>Outcome</button><button class="tab" data-i="3"><b>04</b>Output</button></nav></div>
+<div class="pg" id="pg"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+<div class="stage" id="stage">
+<div class="slide on"><div class="in">
+<div><div class="kick rv" style="--d:0">01 · Problem Statement</div>
+<h2 class="hh rv" style="--d:1">A city outgrowing its map</h2>
+<div class="big rv" style="--d:2"><b id="pop">3.09M</b><span>people, 1950 to 2024</span></div>
+<p class="rv" style="--d:3">Migration, industry and jobs keep pulling people to Mumbai, and the city expands into forest, water and open land to house them.</p>
+<div class="q rv" style="--d:4">How can we measure changes in water, forest, urban and barren land over 2019 to 2023, quickly and cheaply, so authorities can act on the evidence?</div></div>
+<div class="cards">
+<div class="cd rv" style="--d:3"><b>Rapid growth</b><span>Forest and open land are converted to built-up land</span></div>
+<div class="cd rv" style="--d:4"><b>Slow, costly surveys</b><span>Aerial photos and field surveys need time and expertise</span></div>
+<div class="cd rv" style="--d:5"><b>No clear signal</b><span>Authorities lack timely, city-wide proof of where change happens</span></div></div>
+</div></div>
+
+<div class="slide"><div class="in">
+<div><div class="kick rv" style="--d:0">02 · Solution</div>
+<h2 class="hh rv" style="--d:1">One pipeline, three methods</h2>
+<p class="rv" style="--d:2">Free Sentinel-2 imagery from Copernicus, analysed in Google Earth Engine. The methods cross-check each other. Tap a stage.</p>
+<p class="note rv" style="--d:3">Satellite in, land-change evidence out.</p></div>
+<div class="rv" style="--d:3"><div class="steps" id="steps"><button class="st on">Data</button><button class="st">Supervised</button><button class="st">Unsupervised</button><button class="st">Indices</button><button class="st">Validation</button></div>
+<div class="panel"><em id="pn">1</em><h3 id="pt"></h3><div id="pb"></div></div></div>
+</div></div>
+
+<div class="slide"><div class="in">
+<div><div class="kick rv" style="--d:0">03 · Outcome</div>
+<h2 class="hh rv" style="--d:1">UrbanWatch, live</h2>
+<p class="rv" style="--d:2">The findings, in the hands of planners, NGOs and citizens. A guided tour walks through every screen. Tap anywhere in the app to take over.</p>
+<p class="note rv" style="--d:3">Autoplay pauses when you touch the app.</p></div>
+<div class="phwrap rv" style="--d:2" id="phw"><div class="fit" id="fit"><div class="uw"><div class="phone"><div class="notch"></div>
+<header><button class="tq" id="tq">▶ Tour</button><h1>UrbanWatch Mumbai</h1><p>Satellite-based land change, 2019 to 2023</p></header>
+<main>
+<section id="home" class="on">
+<div class="grid">
+<div class="card kpi"><small>Forest cover</small><b class="dn-bad">Decreasing</b><small>2019 to 2023</small></div>
+<div class="card kpi"><small>Urban land</small><b class="up">Increasing</b><small>2019 to 2023</small></div>
+<div class="card kpi"><small>Barren land</small><b class="up">Increasing</b><small>forest lost to bare ground</small></div>
+<div class="card kpi"><small>Vegetation (NDVI)</small><b class="dn-bad">Lower</b><small>weaker green cover</small></div>
+</div>
+<div class="card"><h2>Trend, 2019 to 2023</h2>
+<svg class="tr" viewBox="0 0 300 125" role="img" aria-label="Forest cover falls and urban land rises from 2019 to 2023">
+<line x1="20" y1="100" x2="290" y2="100" stroke="var(--line)"/>
+<polyline points="30,30 90,43.75 150,57.5 210,71.25 270,85" fill="none" stroke="var(--forest)" stroke-width="3" stroke-dasharray="1 0"/>
+<polyline points="30,90 90,76.25 150,62.5 210,48.75 270,35" fill="none" stroke="var(--urban)" stroke-width="3"/>
+<circle cx="30" cy="30" r="5" fill="var(--forest)"/><circle cx="270" cy="85" r="5" fill="var(--forest)"/>
+<circle cx="30" cy="90" r="5" fill="var(--urban)"/><circle cx="270" cy="35" r="5" fill="var(--urban)"/>
+<g fill="var(--card)" stroke-width="2"><circle cx="90" cy="43.75" r="3.5" stroke="var(--forest)"/><circle cx="150" cy="57.5" r="3.5" stroke="var(--forest)"/><circle cx="210" cy="71.25" r="3.5" stroke="var(--forest)"/><circle cx="90" cy="76.25" r="3.5" stroke="var(--urban)"/><circle cx="150" cy="62.5" r="3.5" stroke="var(--urban)"/><circle cx="210" cy="48.75" r="3.5" stroke="var(--urban)"/></g>
+<text x="30" y="117" text-anchor="middle">2019</text><text x="90" y="117" text-anchor="middle">2020</text><text x="150" y="117" text-anchor="middle">2021</text><text x="210" y="117" text-anchor="middle">2022</text><text x="270" y="117" text-anchor="middle">2023</text>
+</svg>
+<div class="legend"><span><i style="background:var(--forest)"></i>Forest cover ↓</span><span><i style="background:var(--urban)"></i>Urban land ↑</span></div>
+<p class="note">Solid dots are measured years (2019, 2023). Hollow dots show the direction between them and are not measurements.</p></div>
+<div class="card"><h2>What the indices mean</h2>
+<p class="idx"><b>NDVI</b> (vegetation index) compares near-infrared and red light. Healthy plants reflect a lot of near-infrared, so higher values mean denser, healthier green cover and values near zero mean bare ground or buildings.</p>
+<p class="idx" style="margin:0"><b>NDBI</b> (built-up index) compares shortwave-infrared and near-infrared light. Concrete and roofs reflect more shortwave-infrared, so higher values point to built-up urban areas.</p></div>
+<div class="card"><h2>Model confidence</h2>
+<small>Overall accuracy 2023: <span id="c1">78.2</span>%</small><div class="bar"><span style="width:78.2%"></span></div>
+<small>Kappa 2023: <span id="c2">0.69</span> (up from 0.57 in 2019)</small><div class="bar"><span style="width:68.6%"></span></div></div>
+<div class="card"><h2>Population pressure</h2><small>3.09 million in 1950 to 21.67 million in 2024</small></div>
+<p class="note">Data: Sentinel-2 (Copernicus) analysed in Google Earth Engine.</p>
+</section>
+
+<section id="map">
+<div class="chips" id="layers"><button class="chip on" data-l="class">Classification</button><button class="chip" data-l="ndvi">NDVI</button><button class="chip" data-l="ndbi">NDBI</button></div>
+<div class="map" id="mapbox">
+<svg id="before" viewBox="0 0 300 260"></svg><svg id="after" viewBox="0 0 300 260"></svg>
+<div class="handle" id="handle"></div><span class="tag" style="left:8px">2019</span><span class="tag" style="right:8px">2023</span>
+</div>
+<input type="range" id="slider" min="5" max="95" value="50" aria-label="Compare 2019 and 2023">
+<div class="legend" id="legend"></div>
+<p class="idx" id="explain"></p>
+<p class="note">Stylised map for the prototype. A live build would load Earth Engine tiles.</p>
+</section>
+
+<section id="alerts">
+<div class="card"><h2>Hotspots</h2>
+<div class="row"><div class="dot" style="background:var(--urban)">▲</div><div><b>Forest to built-up</b><small>Largest change, north suburbs</small></div><span class="sev">High</span></div>
+<div class="row"><div class="dot" style="background:var(--barren)">◆</div><div><b>Forest to barren</b><small>Possible clearing, eastern edge</small></div><span class="sev">High</span></div>
+<div class="row"><div class="dot" style="background:var(--forest)">●</div><div><b>NDVI drop</b><small>Green cover thinning, central belt</small></div><span class="sev">Medium</span></div>
+<div class="row"><div class="dot" style="background:var(--water)">≈</div><div><b>Waterfront change</b><small>Check coastal edge for reclamation</small></div><span class="sev">Low</span></div></div>
+<p class="note">Illustrative entries. Real hotspots come from comparing the two classified years.</p>
+</section>
+
+<section id="report">
+<div class="card"><h2>Create report</h2>
+<small>Area</small><div class="chips" style="margin-top:6px"><button class="chip on">Whole city</button><button class="chip">Ward</button><button class="chip">Draw area</button></div>
+<small>Include</small><div class="chips" style="margin-top:6px"><button class="chip on">Land cover</button><button class="chip on">NDVI trend</button><button class="chip">Hotspots</button><button class="chip on">Accuracy</button></div>
+<button class="btn" id="gen">Generate PDF summary</button><p class="note" id="msg"></p></div>
+<div class="card"><h2>Citizen input</h2><small>Add a ground photo to verify a hotspot so planners can trust the data.</small><button class="btn" style="background:var(--card);color:var(--brand);border:1px solid var(--brand)">Add photo</button></div>
+</section>
+</main>
+<div class="tour" id="tour"><b id="tt"></b><p id="tp"></p><div class="r2"><span class="dots" id="td"><i></i><i></i><i></i><i></i></span><button id="tskip">Skip</button><button id="tnext">Next</button></div></div>
+<nav id="nav">
+<button class="on" data-t="home"><span>⌂</span>Home</button>
+<button data-t="map"><span>◫</span>Map</button>
+<button data-t="alerts"><span>⚑</span>Alerts</button>
+<button data-t="report"><span>▤</span>Reports</button>
+</nav>
+</div></div></div></div>
+</div></div>
+
+<div class="slide"><div class="in">
+<div><div class="kick rv" style="--d:0">04 · Output</div>
+<h2 class="hh rv" style="--d:1">What changed, 2019 to 2023</h2>
+<div class="tiles rv" style="--d:2"><div class="tl"><small>Forest cover</small><b>↓ Decreased</b></div><div class="tl"><small>Barren land</small><b>↑ Increased</b></div><div class="tl"><small>Urban land</small><b>↑ Increased</b></div><div class="tl"><small>Vegetation (NDVI)</small><b>↓ Lower</b></div></div>
+<p class="note rv" style="--d:3">Measured years: 2019 and 2023. Validation used about 39 points per year, so treat class-level figures as indicative.</p></div>
+<div><div class="rv" style="--d:3"><div class="m"><span>Overall accuracy</span><span><span id="a1">71.8</span>% → <span id="a2">78.2</span>%</span></div>
+<div class="tr"><div class="fl g" style="--w:71.8%"></div></div><div class="tr"><div class="fl" style="--w:78.2%"></div></div>
+<div class="m"><span>Kappa coefficient</span><span>0.57 → 0.69</span></div>
+<div class="tr"><div class="fl g" style="--w:57%"></div></div><div class="tr"><div class="fl" style="--w:68.6%"></div></div></div>
+<div class="rv" style="--d:4"><div class="m"><span>UrbanWatch screens</span></div><div class="chs" id="chs"><button class="ch on">Home</button><button class="ch">Map</button><button class="ch">Alerts</button><button class="ch">Reports</button></div><p id="chd" style="font-size:14px;min-height:44px"></p></div>
+</div></div></div>
+</div>
+
+<div class="ft"><p><b>Role:</b> Thesis project · <b>Timeline:</b> 2 sprints / 4 weeks<br>Turning Sentinel-2 satellite images of Mumbai (2019 vs 2023) into a land-change monitor that planners can act on.</p>
+<div class="ctl"><button id="prev" aria-label="Previous">←</button><button id="pp" aria-label="Pause">❚❚</button><button id="next" aria-label="Next">→</button><span id="cnt">01 / 04</span></div></div>
+
+<script>
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('section').forEach(s=>s.classList.remove('on'));$('#'+b.dataset.t).classList.add('on')});
+const sets={class:{c:{w:'#2f6fdb',f:'#2e8b57',u:'#d64545',b:'#8c8c8c'},leg:[['#2f6fdb','Water'],['#2e8b57','Forest'],['#d64545','Urban'],['#8c8c8c','Barren']]},
+ndvi:{c:{w:'#9ec3f0',f:'#1e8a3a',u:'#e74c3c',b:'#f2b134'},leg:[['#e74c3c','No vegetation'],['#f2b134','Limited'],['#1e8a3a','Dense healthy']]},
+ndbi:{c:{w:'#9ec3f0',f:'#33b6c9',u:'#d64545',b:'#33b6c9'},leg:[['#d64545','Urban'],['#33b6c9','Non-urban']]}};
+const why={class:'Each pixel is labelled water, forest, urban or barren. Compare years to see forest shrink as urban and barren land grow.',ndvi:'NDVI: higher means healthier vegetation. 2023 shows more red (no vegetation) than 2019.',ndbi:'NDBI: higher means more built-up land. 2023 shows more red (urban) patches than 2019.'};
+const land='M120 10 L190 20 L215 70 L205 130 L225 175 L190 215 L150 250 L120 230 L110 170 L95 120 L100 60 Z';
+function draw(id,yr,L){const c=sets[L].c,more=yr==2023;
+const patch=(x,y,w,h,k)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c[k]}"/>`;
+$(id).innerHTML=`<rect width="300" height="260" fill="${c.w}"/><path d="${land}" fill="${c.b}"/>`+
+patch(125,30,50,50,more?'b':'f')+patch(150,85,35,40,more?'u':'f')+patch(115,120,40,45,'u')+patch(150,150,40,50,more?'u':'b')+patch(135,205,30,30,'u')+patch(180,40,25,30,more?'u':'f')+(more?patch(120,90,25,25,'u'):'');}
+function render(){const L=$('#layers .on').dataset.l;draw('#before',2019,L);draw('#after',2023,L);$('#legend').innerHTML=sets[L].leg.map(a=>`<span><i style="background:${a[0]}"></i>${a[1]}</span>`).join('');$('#explain').textContent=why[L]}
+$$('#layers .chip').forEach(b=>b.onclick=()=>{$$('#layers .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()});
+$('#slider').oninput=e=>{const v=e.target.value;$('#after').style.clipPath=`inset(0 0 0 ${v}%)`;$('#handle').style.left=v+'%'};
+$$('#report .chip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+$('#gen').onclick=()=>{$('#msg').textContent='Report queued. In a live build the PDF downloads here.'};
+try{render()}catch(e){}
+
+</script>
+<script>
+(function(){
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const slides=qa('.slide'),tabs=qa('.tab'),segs=qa('#pg i b'),N=slides.length;
+let DUR=8000,cur=0,playing=true,start=performance.now(),el=0,last=performance.now(),lock=0,stepT=0;
+const steps=[['Data','<p>Harmonized Sentinel-2 Level-2A from Copernicus, Mumbai 2019 and 2023.</p><p>Bands B2, B3, B4, B8 at 10 m and B11 at 20 m.</p>'],
+['Supervised','<p>smileCart classifier trained on labelled points: water 36, barren 35, forest 74, urban 87.</p>'],
+['Unsupervised','<p>wekaKMeans groups pixels by spectral similarity, with no training data.</p>'],
+['Indices','<p><b>NDVI</b> = (NIR − Red) / (NIR + Red). Higher means denser, healthier vegetation.</p><p><b>NDBI</b> = (SWIR1 − NIR) / (SWIR1 + NIR). Higher means more built-up land.</p>'],
+['Validation','<p>Confusion matrix with overall, consumer and producer accuracy, and the Kappa coefficient.</p>']];
+const st=qa('.st');
+function setStep(i){st.forEach((b,k)=>b.classList.toggle('on',k==i));q('#pn').textContent=i+1;q('#pt').textContent=steps[i][0];q('#pb').innerHTML=steps[i][1]}
+function runSteps(){clearInterval(stepT);let i=0;setStep(0);stepT=setInterval(()=>{i++;if(i>=steps.length){clearInterval(stepT);return}setStep(i)},1500)}
+st.forEach((b,i)=>b.onclick=()=>{clearInterval(stepT);setStep(i)});
+const scr=[['Home','City-wide change cards, the 2019 to 2023 trend and model confidence, for planners.'],['Map','Swipe between 2019 and 2023 and switch Classification, NDVI and NDBI layers.'],['Alerts','Ranked hotspots such as forest turning to built-up or barren land.'],['Reports','A PDF summary for the city or a ward, plus ground photos from citizens.']];
+const chs=qa('.ch');function setScr(i){chs.forEach((b,k)=>b.classList.toggle('on',k==i));q('#chd').textContent=scr[i][1]}
+chs.forEach((b,i)=>b.onclick=()=>setScr(i));setScr(0);
+function count(elm,a,b,d,ms){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3);elm.textContent=(a+(b-a)*e).toFixed(d);if(p<1)requestAnimationFrame(f)})(t0)}
+function enter(i){
+ if(i==0){const p=q('#pop');let t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,3);p.textContent=(3.09+(21.67-3.09)*e).toFixed(2)+'M';if(k<1)requestAnimationFrame(f)})(t0)}
+ if(i==1)runSteps();
+ if(i==2)setTimeout(()=>window.tourStart&&tourStart(),750);
+ if(i==3){count(q('#a1'),0,71.8,1,1200);count(q('#a2'),0,78.2,1,1400)}
+}
+function go(i,keep){i=Math.max(0,Math.min(N-1,i));if(i!=cur||keep===2){cur=i;slides.forEach((s,k)=>{s.classList.toggle('on',k==i);s.classList.toggle('past',k<i)});tabs.forEach((t,k)=>t.classList.toggle('on',k==i));document.body.dataset.th=(i==0||i==3)?'d':'l';q('#cnt').textContent='0'+(i+1)+' / 0'+N;el=0;DUR=i==2?15500:8000;start=performance.now();window.tourStop&&tourStop();enter(i);qa('.slide')[i].scrollTop=0}}
+tabs.forEach(t=>t.onclick=()=>go(+t.dataset.i));
+q('#next').onclick=()=>go(cur+1);q('#prev').onclick=()=>go(cur-1);
+function setPlay(v){playing=v;const b=q('#pp');b.textContent=v?'❚❚':'▶';b.setAttribute('aria-label',v?'Pause':'Play');last=performance.now()}
+q('#pp').onclick=()=>{if(!playing&&cur==N-1&&el>=DUR){go(0,2)}setPlay(!playing)};
+function tick(now){if(playing){el+=now-last;if(el>=DUR){if(cur<N-1){go(cur+1)}else{el=DUR;setPlay(false)}}}last=now;
+ segs.forEach((s,k)=>s.style.transform='scaleX('+(k<cur?1:k==cur?Math.min(1,el/DUR):0)+')');requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowDown')go(cur+1);else if(e.key=='ArrowLeft'||e.key=='ArrowUp')go(cur-1);else if(e.key==' '&&e.target.tagName!='BUTTON'&&e.target.tagName!='INPUT'){e.preventDefault();q('#pp').click()}});
+q('#stage').addEventListener('wheel',e=>{if(e.target.closest('.uw'))return;const s=slides[cur],d=e.deltaY;if(Math.abs(d)<12)return;
+ if(d>0&&s.scrollTop+s.clientHeight<s.scrollHeight-2)return;if(d<0&&s.scrollTop>0)return;
+ const n=performance.now();if(n-lock<900)return;lock=n;go(cur+(d>0?1:-1))},{passive:true});
+let ty=0,tt=null;q('#stage').addEventListener('touchstart',e=>{tt=e.target;ty=e.touches[0].clientY},{passive:true});
+q('#stage').addEventListener('touchend',e=>{if(tt&&tt.closest('.uw'))return;const d=ty-e.changedTouches[0].clientY,s=slides[cur];if(Math.abs(d)<70)return;
+ if(d>0&&s.scrollTop+s.clientHeight<s.scrollHeight-2)return;if(d<0&&s.scrollTop>0)return;go(cur+(d>0?1:-1))},{passive:true});
+q('#phw').addEventListener('pointerdown',()=>setPlay(false));
+function fit(){const f=q('#fit'),w=q('#phw'),av=q('#stage').clientHeight-48,s=Math.min(1,av/780,(window.innerWidth-32)/390);f.style.transform='scale('+s+')';w.style.height=(780*s)+'px';f.style.marginLeft='0';w.style.width='100%'}
+addEventListener('resize',fit);fit();enter(0);
+})();
+</script>
+<script>
+(function(){
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const P=q('.uw .phone'),T=q('#tour');let i=-1,auto=true,tm=[],adv=0,spotEl=null,counted=0;
+function clr(){tm.forEach(clearTimeout);tm=[];clearTimeout(adv);if(spotEl){spotEl.classList.remove('spot');spotEl=null}}
+function later(f,ms){tm.push(setTimeout(f,ms))}
+function tab(n){q('#nav [data-t="'+n+'"]').click()}
+function countUp(id,to,d){const e=q(id),t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),v=to*(1-Math.pow(1-k,3));e.textContent=v.toFixed(d);if(k<1)requestAnimationFrame(f)})(t0)}
+function homeCount(){countUp('#c1',78.2,1);countUp('#c2',0.69,2)}
+q('#nav [data-t="home"]').addEventListener('click',homeCount);
+function sweep(to,ms){const s=q('#slider'),a=+s.value,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;s.value=a+(to-a)*e;s.dispatchEvent(new Event('input'));if(k<1)requestAnimationFrame(f)})(t0)}
+q('#gen').addEventListener('click',()=>{const b=q('#gen');b.textContent='Generating…';b.disabled=true;setTimeout(()=>{b.textContent='Report ready ✓';setTimeout(()=>{b.textContent='Generate PDF summary';b.disabled=false},1800)},900)});
+const S=[
+{t:'Home: the big picture',p:'Forest is down, urban and barren land are up. Watch the trend draw itself.',spot:'#home .grid',run(){tab('home')}},
+{t:'Map: compare 2019 and 2023',p:'Sweep the slider between years, then switch to the NDVI layer.',spot:'.uw .map',run(){tab('map');qa('#layers .chip')[0].click();q('#slider').value=50;q('#slider').dispatchEvent(new Event('input'));later(()=>sweep(8,900),400);later(()=>sweep(92,1300),1400);later(()=>sweep(50,600),2800);later(()=>qa('#layers .chip')[1].click(),3000)}},
+{t:'Alerts: where to act first',p:'Hotspots are ranked, so planners know what to inspect first.',spot:'#alerts .card',run(){tab('alerts');later(()=>q('#alerts .row').classList.add('hl'),900);later(()=>q('#alerts .row').classList.remove('hl'),1800)}},
+{t:'Reports: one tap summary',p:'Pick an area and what to include, then generate a PDF for the ward.',spot:'#gen',run(){tab('report');later(()=>q('#gen').click(),1400)}}];
+function show(n){clr();i=n;const s=S[n];q('#tt').textContent=s.t;q('#tp').textContent=s.p;qa('#td i').forEach((d,k)=>d.classList.toggle('on',k==n));q('#tnext').textContent=n==S.length-1?'Replay':'Next';
+ spotEl=q(s.spot);if(spotEl)spotEl.classList.add('spot');T.classList.add('on');s.run();if(auto&&n<S.length-1)adv=setTimeout(()=>show(n+1),3500)}
+q('#tnext').onclick=()=>{auto=false;show(i>=S.length-1?0:i+1)};
+q('#tskip').onclick=()=>{clr();T.classList.remove('on');i=-1};
+q('#tq').onclick=()=>{auto=true;show(0)};
+P.addEventListener('pointerdown',e=>{if(!e.target.closest('.tour')&&!e.target.closest('#tq')){auto=false;clearTimeout(adv)}});
+window.tourStart=()=>{if(!qa('.slide')[2].classList.contains('on'))return;auto=true;show(0)};
+window.tourStop=()=>{clr();T.classList.remove('on');i=-1;tab('home')};
+})();
+</script>
+</body>
+</html>
